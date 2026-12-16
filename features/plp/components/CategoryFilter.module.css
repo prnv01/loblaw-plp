@@ -1,0 +1,51 @@
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip,
+.clear {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.chip {
+  border: 1px solid #d4d4d4;
+  background: #fff;
+  color: #111;
+  text-transform: capitalize;
+}
+
+.chip:hover {
+  border-color: #111;
+}
+
+.chip[aria-pressed="true"] {
+  border-color: #111;
+  background: #111;
+  color: #fff;
+}
+
+.clear {
+  border: none;
+  background: none;
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+.chip:focus-visible,
+.clear:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
