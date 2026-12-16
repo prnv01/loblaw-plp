@@ -1,3 +1,9 @@
+import { ProductListingPage } from "@/features/plp";
+
 export default function Home() {
-  return <main />;
+  return (
+    <main>
+      <ProductListingPage />
+    </main>
+  );
 }
