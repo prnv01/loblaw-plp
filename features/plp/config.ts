@@ -3,3 +3,11 @@ export const PRODUCTS_API_URL = "https://fakestoreapi.com/products";
 export const PRODUCTS_QUERY_KEY = ["products"] as const;
 
 export const PRODUCTS_STALE_TIME_MS = 5 * 60 * 1000;
+
+/** Mirrors the column breakpoints in ProductGrid.module.css (2 / 3 / 4 columns). */
+export const PRODUCT_IMAGE_SIZES =
+  "(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw";
+
+export const SKELETON_TILE_COUNT = 8;
+
+export const MAX_RATING = 5;

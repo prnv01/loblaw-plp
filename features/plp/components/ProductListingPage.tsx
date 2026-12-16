@@ -1,17 +1,24 @@
 "use client";
 
 import { useProducts } from "../hooks/useProducts";
+import { ErrorState } from "./ErrorState";
+import { ProductGrid } from "./ProductGrid";
+import { ProductGridSkeleton } from "./ProductGridSkeleton";
+import styles from "./ProductListingPage.module.css";
 
 export function ProductListingPage() {
-  const { data: products, isPending, isError, error } = useProducts();
+  const { data: products, isPending, isError, error, refetch } = useProducts();
 
-  if (isPending) {
-    return <p role="status">Loading products…</p>;
-  }
-
-  if (isError) {
-    return <p role="alert">{error.message}</p>;
-  }
-
-  return <p>{products.length} products loaded</p>;
+  return (
+    <section className={styles.page}>
+      <h1 className={styles.heading}>Products</h1>
+      {isPending ? (
+        <ProductGridSkeleton />
+      ) : isError ? (
+        <ErrorState message={error.message} onRetry={() => void refetch()} />
+      ) : (
+        <ProductGrid products={products} />
+      )}
+    </section>
+  );
 }
