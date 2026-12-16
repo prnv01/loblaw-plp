@@ -11,3 +11,8 @@ export const PRODUCT_IMAGE_SIZES =
 export const SKELETON_TILE_COUNT = 8;
 
 export const MAX_RATING = 5;
+
+export const PAGE_SIZE = 8;
+
+/** How early the next page is revealed before the sentinel reaches the viewport. */
+export const INFINITE_SCROLL_ROOT_MARGIN = "200px";

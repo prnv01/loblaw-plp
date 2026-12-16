@@ -6,11 +6,10 @@ import { filterProducts } from "../lib/filterProducts";
 import { getCategories } from "../lib/getCategories";
 import type { Category, Product } from "../types";
 import { CategoryFilter } from "./CategoryFilter";
-import { EmptyState } from "./EmptyState";
 import { ErrorState } from "./ErrorState";
-import { ProductGrid } from "./ProductGrid";
 import { ProductGridSkeleton } from "./ProductGridSkeleton";
 import styles from "./ProductListingPage.module.css";
+import { ProductResults } from "./ProductResults";
 
 export function ProductListingPage() {
   const { data: products, isPending, isError, error, refetch } = useProducts();
@@ -33,7 +32,7 @@ function FilterableProducts({ products }: { products: Product[] }) {
   const [category, setCategory] = useState<Category | null>(null);
 
   const categories = getCategories(products);
-  const visibleProducts = filterProducts(products, category);
+  const filteredProducts = filterProducts(products, category);
   const clearFilter = category === null ? undefined : () => setCategory(null);
 
   return (
@@ -44,16 +43,13 @@ function FilterableProducts({ products }: { products: Product[] }) {
           selected={category}
           onSelect={setCategory}
         />
-        <p className={styles.resultCount} aria-live="polite">
-          Showing {visibleProducts.length}{" "}
-          {visibleProducts.length === 1 ? "product" : "products"}
-        </p>
       </div>
-      {visibleProducts.length === 0 ? (
-        <EmptyState message="No products found." onClear={clearFilter} />
-      ) : (
-        <ProductGrid products={visibleProducts} />
-      )}
+      {/* Keyed by category so a filter change resets the revealed page count. */}
+      <ProductResults
+        key={category ?? "all"}
+        products={filteredProducts}
+        onClearFilter={clearFilter}
+      />
     </>
   );
 }
