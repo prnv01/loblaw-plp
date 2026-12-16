@@ -18,7 +18,7 @@ Act as my pair engineer, not an order-taker.
 - Stay on the current branch. Do not create or switch branches.
 - Do not commit until I have reviewed the slice and said **"approved"**. Then commit that slice.
 - Commit messages must **not** include a Claude signature or `Co-Authored-By` line.
-- Do not push unless I ask.
+- After committing an approved slice, push it: `git push`.
 
 ## Code principles
 
