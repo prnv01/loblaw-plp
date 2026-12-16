@@ -1,5 +1,6 @@
-import { PAGE_SIZE } from "../config";
+import { CONTENT_SLOTS, MAX_COLUMNS, PAGE_SIZE } from "../config";
 import { useInfiniteReveal } from "../hooks/useInfiniteReveal";
+import { buildGridItems } from "../lib/buildGridItems";
 import type { Product } from "../types";
 import { EmptyState } from "./EmptyState";
 import { ProductGrid } from "./ProductGrid";
@@ -26,7 +27,13 @@ export function ProductResults({ products, onClearFilter }: ProductResultsProps)
         Showing {visibleCount} of {products.length}{" "}
         {products.length === 1 ? "product" : "products"}
       </p>
-      <ProductGrid products={products.slice(0, visibleCount)} />
+      <ProductGrid
+        items={buildGridItems(
+          products.slice(0, visibleCount),
+          CONTENT_SLOTS,
+          MAX_COLUMNS,
+        )}
+      />
       <div className={styles.footer}>
         {hasMore ? (
           <>

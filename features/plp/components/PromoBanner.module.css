@@ -1,0 +1,38 @@
+.banner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 32px 24px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #111 0%, #3f3f46 100%);
+  color: #fff;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #fbbf24;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.description {
+  margin: 0;
+  color: #d4d4d8;
+}
+
+@media (min-width: 1024px) {
+  .banner {
+    padding: 40px 48px;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+}

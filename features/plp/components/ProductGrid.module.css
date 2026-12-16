@@ -7,6 +7,11 @@
   list-style: none;
 }
 
+/* Full-width rich content; its row is set inline from config. */
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
 @media (min-width: 640px) {
   .grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
